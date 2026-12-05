@@ -16,5 +16,6 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Added block and color locks, single-slot regeneration, a color picker and block alternatives.
 - Added candidate filters by block type, namespace and ignored block.
 - Added **Take all** in Creative mode to place the palette in your hotbar.
+- Added a status bar with the indexing progress and a **Rebuild index** button.
 - Added automatic saving of the current palette and a local index of block appearances that follows your mods and resource packs.
 - Added English and Brazilian Portuguese translations.

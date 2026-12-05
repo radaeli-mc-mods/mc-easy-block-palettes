@@ -42,7 +42,8 @@ Copy-Item ../r-ui-lib/neoforge/build/libs/r-ui-lib-neoforge-0.12.0.jar libs/
 ```
 
 The library remains MIT licensed; its license is included beside the pinned JAR.
-The editor uses a local dark, square theme without changing library-wide defaults.
+The editor uses the library's Workshop theme (`UiTheme.WORKSHOP`) for its own screen only,
+without changing library-wide defaults. Spacing comes from the theme tokens.
 
 ## Translations
 
@@ -133,6 +134,10 @@ The editor composes `SelectableCard`, `SegmentedControl`, vector lock `IconButto
 `Grid` and the existing color controls from R-UI Lib. Cards are neutral;
 selection, keyboard focus and block/color preservation have separate indicators.
 The side editor becomes a modal below 720 GUI pixels. Cards use a vertical viewport.
+The screen is split into title, actions, options, body and status bar regions whose
+heights are measured from their content; rows scroll sideways only when they do not
+fit. Short feedback uses R-UI toasts; the slot count is a `Stepper`, and disabled
+controls explain themselves through their tooltips.
 
 `BlockType` is assigned on the client thread before each entry is published.
 Specific vanilla block classes (including mod subclasses) take precedence; other

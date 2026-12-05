@@ -310,9 +310,14 @@ public final class ClientValidation {
               check(
                   before.slots().get(i).equals(service.draft().slots().get(i)),
                   "individual regeneration preserves slot " + i);
-          click(screen, button(screen.root(), "+", 0));
-          click(screen, button(screen.root(), "+", 0));
-          click(screen, button(screen.root(), "+", 0));
+          // Each step rebuilds the screen, so look the stepper up again every time.
+          for (int i = 0; i < 3; i++)
+            components(screen.root()).stream()
+                .filter(c -> c instanceof Stepper<?>)
+                .map(c -> (Stepper<?>) c)
+                .findFirst()
+                .orElseThrow()
+                .step(1);
           check(service.draft().slots().size() == 8, "editor grows to 8 slots");
           stage = 7;
           ticks = 0;
