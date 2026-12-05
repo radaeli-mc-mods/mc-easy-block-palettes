@@ -52,7 +52,7 @@ Blocks whose appearance cannot be analyzed reliably, such as animated or partly 
 <p align="center" style="background-color: #F4ECD0; text-align: center;"><img src="https://raw.githubusercontent.com/radaeli-mc-mods/mc-easy-block-palettes/refs/heads/main/docs/gallery/section-titles/requirements.png" alt="REQUIREMENTS" width="355"></p>
 
 - **Minecraft 1.21.1** with **NeoForge 21.1.236** or newer
-- **R-UI Lib 0.11.0** or newer
+- **R-UI Lib 0.12.0** or newer
 - Client side only: servers do not need it
 
 <p align="center" style="background-color: #F4ECD0; text-align: center;"><img src="https://raw.githubusercontent.com/radaeli-mc-mods/mc-easy-block-palettes/refs/heads/main/docs/gallery/section-titles/found_a_bug.png" alt="FOUND A BUG?" width="317"></p>

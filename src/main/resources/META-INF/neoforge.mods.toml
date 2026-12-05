@@ -13,7 +13,7 @@ displayTest="IGNORE_ALL_VERSION"
 [[dependencies.${mod_id}]]
 modId="r_ui_lib"
 type="required"
-versionRange="[0.11.0,)"
+versionRange="[0.12.0,)"
 ordering="AFTER"
 side="CLIENT"
 

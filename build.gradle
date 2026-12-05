@@ -18,7 +18,7 @@ repositories {
     mavenCentral()
 }
 
-def rUiJar = layout.projectDirectory.file('libs/r-ui-lib-neoforge-0.11.0.jar')
+def rUiJar = layout.projectDirectory.file('libs/r-ui-lib-neoforge-0.12.0.jar')
 if (project.hasProperty('validation')) {
     sourceSets.main.java.srcDir('src/validation/java')
     sourceSets.main.resources.srcDir('src/validation/resources')
@@ -29,10 +29,10 @@ dependencies {
     testImplementation 'com.google.code.gson:gson:2.10.1'
 }
 tasks.register('verifyRUiLib') {
-    inputs.files(rUiJar, file('libs/r-ui-lib-neoforge-0.11.0.jar.sha256'))
+    inputs.files(rUiJar, file('libs/r-ui-lib-neoforge-0.12.0.jar.sha256'))
     doLast {
         def actual = java.security.MessageDigest.getInstance('SHA-256').digest(rUiJar.asFile.bytes).encodeHex().toString()
-        def expected = file('libs/r-ui-lib-neoforge-0.11.0.jar.sha256').text.trim()
+        def expected = file('libs/r-ui-lib-neoforge-0.12.0.jar.sha256').text.trim()
         if (actual != expected) throw new GradleException('R-UI Lib checksum mismatch. Rebuild and update the pinned dependency together.')
     }
 }

@@ -28,7 +28,7 @@ All UI primitives belong in `../r-ui-lib`; this mod only composes them. New gene
 components and changes to existing components **must be implemented in R-UI Lib**,
 including playground examples and validation on both loaders.
 
-The NeoForge 0.11.0 JAR in `libs/` is a separate, pinned dependency, committed so that
+The NeoForge 0.12.0 JAR in `libs/` is a separate, pinned dependency, committed so that
 CI can build without the sibling checkout. `verifyRUiLib` checks its SHA-256 in local
 builds and CI. It is not embedded inside the mod JAR, and players install it from
 CurseForge. To move to another version, copy the released JAR into `libs/`, write its
@@ -36,8 +36,8 @@ checksum and update the file name in `build.gradle` and the minimum version in
 `neoforge.mods.toml`:
 
 ```powershell
-Copy-Item ../r-ui-lib/neoforge/build/libs/r-ui-lib-neoforge-0.11.0.jar libs/
-(Get-FileHash libs/r-ui-lib-neoforge-0.11.0.jar -Algorithm SHA256).Hash.ToLowerInvariant() | Set-Content libs/r-ui-lib-neoforge-0.11.0.jar.sha256
+Copy-Item ../r-ui-lib/neoforge/build/libs/r-ui-lib-neoforge-0.12.0.jar libs/
+(Get-FileHash libs/r-ui-lib-neoforge-0.12.0.jar -Algorithm SHA256).Hash.ToLowerInvariant() | Set-Content libs/r-ui-lib-neoforge-0.12.0.jar.sha256
 .\gradlew.bat build
 ```
 
