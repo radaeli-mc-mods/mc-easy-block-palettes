@@ -1,0 +1,35 @@
+{
+  "theme": "../../dynamic-block-pallets/tools/media-kit/themes/screens",
+  "outputDir": "../../../docs/gallery/media-kit",
+  "sections": {
+    "editor": {
+      "layout": "screens",
+      "title": "Block palettes that follow a color harmony",
+      "description": "Suggestions come from the blocks you have installed. Lock what you like and generate from **eight harmonies**.",
+      "entries": [
+        {
+          "image": "../assets/editor.png",
+          "alt": "Palette editor with five block cards and the editing panel"
+        }
+      ]
+    },
+    "tools": {
+      "layout": "screens",
+      "title": "Shape the suggestions",
+      "description": "From **2 to 8 slots**, limited to the blocks you would actually place.",
+      "columns": 2,
+      "entries": [
+        {
+          "description": "Filter by block type, mod namespace and ignored blocks.",
+          "image": "../assets/filters.png",
+          "alt": "Filter window listing block types with the number of eligible blocks"
+        },
+        {
+          "description": "Each card shows the block and the colors found in it.",
+          "image": "../assets/eight-slots.png",
+          "alt": "Palette editor with eight block cards"
+        }
+      ]
+    }
+  }
+}

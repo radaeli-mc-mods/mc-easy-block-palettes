@@ -1,0 +1,33 @@
+{
+  "$schema": "https://raw.githubusercontent.com/radaeli-mc-mods/mc-ci/main/schemas/mod-pipeline.schema.json",
+  "displayName": "Easy Block Palettes",
+  "java": [
+    21
+  ],
+  "checks": [
+    "test"
+  ],
+  "curseforge": {
+    "projectId": "0",
+    "releaseType": "auto"
+  },
+  "targets": [
+    {
+      "id": "neoforge-1.21.1",
+      "task": "build",
+      "files": [
+        "build/libs/easy_block_palettes-neoforge-*.jar"
+      ],
+      "loaders": [
+        "neoforge"
+      ],
+      "gameVersions": [
+        "1.21.1"
+      ],
+      "java": 21,
+      "dependencies": [
+        "r-ui-lib(required)"
+      ]
+    }
+  ]
+}

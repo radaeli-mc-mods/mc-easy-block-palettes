@@ -1,0 +1,102 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.144'
+}
+
+group = mod_group_id
+version = mod_version
+
+base {
+    archivesName = "${mod_id}-neoforge"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(java_version as int)
+    withSourcesJar()
+}
+
+repositories {
+    mavenCentral()
+}
+
+def rUiJar = layout.projectDirectory.file('libs/r-ui-lib-neoforge-0.11.0.jar')
+if (project.hasProperty('validation')) {
+    sourceSets.main.java.srcDir('src/validation/java')
+    sourceSets.main.resources.srcDir('src/validation/resources')
+}
+dependencies {
+    implementation files(rUiJar)
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'com.google.code.gson:gson:2.10.1'
+}
+tasks.register('verifyRUiLib') {
+    inputs.files(rUiJar, file('libs/r-ui-lib-neoforge-0.11.0.jar.sha256'))
+    doLast {
+        def actual = java.security.MessageDigest.getInstance('SHA-256').digest(rUiJar.asFile.bytes).encodeHex().toString()
+        def expected = file('libs/r-ui-lib-neoforge-0.11.0.jar.sha256').text.trim()
+        if (actual != expected) throw new GradleException('R-UI Lib checksum mismatch. Rebuild and update the pinned dependency together.')
+    }
+}
+tasks.named('compileJava') { dependsOn 'verifyRUiLib' }
+tasks.named('check') { dependsOn 'verifyRUiLib' }
+neoForge {
+    version = neoforge_version
+
+    runs {
+        client {
+            client()
+            gameDirectory = project.file('runs/client')
+            if (project.hasProperty('validation')) systemProperty 'ebp.validation', 'true'
+            if (project.hasProperty('gridValidation')) systemProperty 'ebp.validation.grid', 'true'
+            if (project.hasProperty('corpus')) {
+                gameDirectory = project.file('runs/corpus')
+                systemProperty 'ebp.validation.corpus', 'true'
+            }
+            if (project.hasProperty('smallCorpus')) {
+                gameDirectory = project.file('runs/small-corpus')
+                systemProperty 'ebp.validation.corpus', 'true'
+                systemProperty 'ebp.validation.small', 'true'
+            }
+        }
+        server {
+            server()
+            gameDirectory = project.file('runs/server')
+            programArgument '--nogui'
+        }
+        data {
+            data()
+            gameDirectory = project.file('runs/data')
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+processResources {
+    def properties = [
+        version: "${mod_version}+${minecraft_version}",
+        mod_id: mod_id,
+        mod_name: mod_name,
+        mod_description: mod_description,
+        mod_authors: mod_authors,
+        mod_license: mod_license,
+        minecraft_version: minecraft_version,
+        neoforge_version: neoforge_version,
+        neoforge_loader_version_range: neoforge_loader_version_range
+    ]
+    inputs.properties(properties)
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(properties)
+    }
+    filesMatching('pack.mcmeta') {
+        expand(properties)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = java_version as int
+}

@@ -1,0 +1,11 @@
+.gradle/
+.tools/
+.gradle-*/
+build/
+runs/
+out/
+*.ipr
+*.iws
+*.iml
+.idea/
+.vscode/settings.json
