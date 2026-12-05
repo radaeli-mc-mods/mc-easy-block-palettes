@@ -301,6 +301,8 @@ public final class GridValidation {
           next(9);
         }
         case 9 -> {
+          // Feedback from earlier steps must expire so the gallery capture stays clean.
+          if (ui.toastHost().size() > 0) return;
           capture("grid-filters");
           click(ui, button(ui.modal(), "None"));
           check(
