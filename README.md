@@ -1,4 +1,4 @@
-<p align="center" style="text-align: center;"><img src="LOGO_URL_PENDING" alt="Easy Block Palettes"></p>
+<p align="center" style="text-align: center;"><img src="https://raw.githubusercontent.com/radaeli-mc-mods/mc-easy-block-palettes/refs/heads/main/docs/gallery/logo.png" alt="Easy Block Palettes" width="256"></p>
 
 <p align="center" style="text-align: center;">Block palettes from the blocks <b>you actually have installed</b></p>
 

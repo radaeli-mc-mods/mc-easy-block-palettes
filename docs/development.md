@@ -64,6 +64,9 @@ published as beta files. Release notes come from `CHANGELOG.md`.
 
 ## Project page art
 
+`docs/gallery/logo.png` is the mod logo: the README uses it and the build packages it
+as `logo.png` at the root of the JAR, where NeoForge reads it for the Mods screen.
+
 The panels in `docs/gallery/media-kit/` are rendered by the shared `../media-kit`
 engine from `tools/media-kit/manifests/mod.json`, using in-game screenshots:
 

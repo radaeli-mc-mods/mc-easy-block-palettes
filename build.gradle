@@ -94,6 +94,11 @@ processResources {
     filesMatching('pack.mcmeta') {
         expand(properties)
     }
+    from('docs/gallery/logo.png')
+}
+
+tasks.named('jar') {
+    from('LICENSE')
 }
 
 tasks.withType(JavaCompile).configureEach {

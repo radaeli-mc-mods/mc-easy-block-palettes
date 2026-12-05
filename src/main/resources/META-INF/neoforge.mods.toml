@@ -1,6 +1,7 @@
 modLoader="javafml"
 loaderVersion="${neoforge_loader_version_range}"
 license="${mod_license}"
+issueTrackerURL="https://github.com/radaeli-mc-mods/mc-easy-block-palettes/issues"
 
 [[mods]]
 modId="${mod_id}"
@@ -8,6 +9,8 @@ version="${version}"
 displayName="${mod_name}"
 authors="${mod_authors}"
 description='''${mod_description}'''
+logoFile="logo.png"
+displayURL="https://github.com/radaeli-mc-mods/mc-easy-block-palettes"
 displayTest="IGNORE_ALL_VERSION"
 
 [[dependencies.${mod_id}]]
